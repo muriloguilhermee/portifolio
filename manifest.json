@@ -1,8 +1,8 @@
 {
   "name": "Portfólio - Murilo Guilherme",
   "short_name": "Portfólio MG",
-  "description": "Portfólio profissional de desenvolvedor web",
-  "start_url": "/",
+  "description": "Portfólio de Murilo Guilherme, desenvolvedor full stack",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#6b7a8f",

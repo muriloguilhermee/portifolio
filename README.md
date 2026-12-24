@@ -25,20 +25,17 @@ Portfólio profissional desenvolvido para apresentar projetos, habilidades e inf
 
 1. **Hero Section** - Apresentação pessoal com saudação dinâmica
 2. **Sobre Mim** - Informações pessoais e profissionais
-3. **Habilidades** - Barra de progresso das tecnologias dominadas
-4. **Projetos** - Grid de projetos com links para GitHub Pages
+3. **Habilidades** - Tecnologias e gestão, por área
+4. **Projetos** - Site, sistemas da EvaCloudd e projetos de estudo
 5. **Contato** - Informações de contato e links para redes sociais
 
-## 🛠️ Habilidades Demonstradas
+## 🛠️ Habilidades
 
-- HTML5 e CSS3 (90%)
-- JavaScript (80%)
-- TypeScript (70%)
-- API REST (60%)
-- Node.js (75%)
-- MySQL (40%)
-- Git (90%)
-- GitHub (99%)
+- Front-end: React, Next.js, TypeScript, JavaScript, Tailwind CSS
+- Back-end: Node.js, Express, API REST, webhooks
+- Banco de dados: PostgreSQL, Redis, MySQL
+- Servidor e ferramentas: Docker, Linux, Nginx, Git, Playwright
+- Comunicação e automação: WhatsApp Cloud API, Asterisk (VoIP), n8n
 
 ## 📱 Responsividade
 

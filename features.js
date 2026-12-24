@@ -108,8 +108,8 @@ document.addEventListener('DOMContentLoaded', function() {
             } else {
                 navbar.style.background = 'rgba(255, 255, 255, 0.95)';
                 navLinks.forEach(link => {
-                    link.style.color = '';
-                    link.style.textShadow = '';
+                    link.style.color = 'var(--primary-color)';
+                    link.style.textShadow = 'none';
                 });
             }
             navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
@@ -209,34 +209,22 @@ document.addEventListener('DOMContentLoaded', function() {
             
             const filtro = btn.getAttribute('data-filtro');
             
+            // Com um filtro ativo, mostra todos os projetos daquela tecnologia.
+            // Em "Todos", volta a respeitar o botão "Ver mais".
             projetos.forEach(projeto => {
-                // Respeitar projetos ocultos pelo botão "Ver mais"
-                const isHiddenByButton = projeto.classList.contains('hidden') && Array.from(projetos).indexOf(projeto) >= 3;
-                
-                if (filtro === 'todos') {
-                    // Se não estiver oculto pelo botão "Ver mais", mostrar
-                    if (!isHiddenByButton) {
-                        projeto.style.display = 'block';
-                        projeto.style.opacity = '1';
-                        projeto.style.transform = 'translateY(0)';
-                    }
-                } else {
-                    const tech = projeto.getAttribute('data-tech') || '';
-                    if (tech.includes(filtro) && !isHiddenByButton) {
-                        projeto.style.display = 'block';
-                        projeto.style.opacity = '1';
-                        projeto.style.transform = 'translateY(0)';
-                    } else if (!isHiddenByButton) {
-                        projeto.style.opacity = '0';
-                        projeto.style.transform = 'translateY(20px)';
-                        setTimeout(() => {
-                            if (projeto.style.opacity === '0') {
-                                projeto.style.display = 'none';
-                            }
-                        }, 300);
-                    }
-                }
+                const tech = (projeto.getAttribute('data-tech') || '').split(' ');
+                const mostrar = filtro === 'todos'
+                    ? !projeto.classList.contains('hidden')
+                    : tech.includes(filtro);
+                projeto.style.display = mostrar ? 'block' : 'none';
+                projeto.style.opacity = mostrar ? '1' : '0';
+                projeto.style.transform = mostrar ? 'translateY(0)' : 'translateY(20px)';
             });
+            
+            const verMais = document.getElementById('verMais');
+            if (verMais) {
+                verMais.style.display = filtro === 'todos' ? '' : 'none';
+            }
         });
     });
     

@@ -1,0 +1,133 @@
+/* Habilidades por área */
+.grupo-skill { margin-bottom: 22px; }
+
+.grupo-skill h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.grupo-skill ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.grupo-skill li {
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: var(--secondary-color);
+    border: 1px solid #d3cfc9;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* Telas claras: a imagem fica escura para o texto continuar legível */
+.projeto-sistema a > img {
+    object-position: left top;
+    filter: brightness(40%);
+}
+
+.projeto-sistema:hover a > img { filter: brightness(22%); }
+
+/* Tema escuro */
+body.dark-mode .grupo-skill h3,
+body.dark-mode #experiencia h2,
+body.dark-mode #contato h2 { color: #f9fafb; }
+
+body.dark-mode .grupo-skill li {
+    background: #1f2937;
+    border-color: #6b7280;
+    color: #f9fafb;
+}
+
+/* Habilidades em duas colunas, mais compactas */
+section#skill { min-height: 0; }
+section#skill > article#skill-text { width: 380px; text-align: left; }
+section#skill > article#skill-text > h2 { text-align: left; }
+
+section#skill > article#habilidades {
+    width: 660px;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+}
+
+.grupo-skill { margin-bottom: 0; }
+.grupo-skill h3 { font-size: 15px; margin-bottom: 8px; }
+.grupo-skill ul { gap: 6px; }
+.grupo-skill li { padding: 3px 11px; font-size: 13px; }
+
+/* Números com "+" */
+.stat-number.com-mais::after { content: "+"; }
+
+/* Experiência em uma coluna, mais fácil de ler */
+#experiencia .timeline { max-width: 860px; padding: 0; }
+#experiencia .timeline::before { left: 24px; }
+
+#experiencia .timeline-item,
+#experiencia .timeline-item:nth-child(even) {
+    flex-direction: row;
+    margin-bottom: 24px;
+}
+
+#experiencia .timeline-icon {
+    left: 24px;
+    top: 22px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+}
+
+#experiencia .timeline-item .timeline-content {
+    width: auto;
+    flex: 1;
+    margin: 0 0 0 76px !important;
+    padding: 22px 28px;
+}
+
+#experiencia .timeline-content h3 {
+    color: var(--primary-color);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 2px;
+}
+
+#experiencia .timeline-date { margin-bottom: 4px; }
+#experiencia .timeline-empresa { font-weight: 600; color: #566376; margin-bottom: 10px; }
+#experiencia .timeline-content ul { padding-left: 20px; }
+#experiencia .timeline-content li { margin-bottom: 4px; }
+
+.titulo-formacao {
+    max-width: 860px;
+    margin: 40px auto 20px;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* Contato e textos no tema escuro */
+body.dark-mode .titulo-formacao,
+body.dark-mode #experiencia .timeline-content h3 { color: #f9fafb !important; }
+body.dark-mode #experiencia .timeline-empresa,
+body.dark-mode #experiencia .timeline-date { color: #b9c6d8 !important; }
+body.dark-mode article#conteudo p strong,
+body.dark-mode .contato-info h3,
+body.dark-mode .contato-info a,
+body.dark-mode section#final > article > p > a { color: #a9b8cc !important; }
+
+@media (max-width: 1100px) {
+    section#skill { flex-direction: column; }
+    section#skill > article#skill-text { width: 100%; max-width: 660px; }
+}
+
+@media (max-width: 768px) {
+    section#skill > article#habilidades { gap: 20px 16px; padding: 10px; }
+    #experiencia .timeline::before { left: 18px; }
+    #experiencia .timeline-icon { left: 18px; width: 36px; height: 36px; font-size: 0.9rem; }
+    #experiencia .timeline-item .timeline-content { margin-left: 50px !important; padding: 16px 18px; }
+}
+
+/* Evita espaços abertos no texto justificado */
+article#conteudo > p { text-align: left; }
